@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --nx-primary: #D87D4A;
+  --nx-primary-light: #FBAF85;
+  --nx-ink: #101010;
+  --nx-neutral-black: #000000;
+  --nx-neutral-100: #F1F1F1;
+  --nx-neutral-50: #FAFAFA;
+  --nx-neutral-white: #FFFFFF;
+}
+
+@theme inline {
+  --color-primary: var(--nx-primary);
+  --color-primary-light: var(--nx-primary-light);
+  --color-nx-ink: var(--nx-ink);
+  --color-nx-neutral-black: var(--nx-neutral-black);
+  --color-nx-neutral-100: var(--nx-neutral-100);
+  --color-nx-neutral-50: var(--nx-neutral-50);
+  --color-nx-neutral-white: var(--nx-neutral-white);
+  --font-sans: var(--font-manrope);
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  font-weight: normal;
+  font-size: 15px;
+  line-height: 25px;
+  background-color: var(--color-nx-neutral-white);
+}
+
+h1 {
+  font-weight: bold;
+  font-size: 56px;
+  text-transform: uppercase;
+  line-height: 58px;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-weight: bold;
+  font-size: 40px;
+  text-transform: uppercase;
+  line-height: 44px;
+  letter-spacing: 1.5px;
+}
+
+h3 {
+  font-weight: bold;
+  font-size: 32px;
+  text-transform: uppercase;
+  line-height: 36px;
+  letter-spacing: 1.15px;
+}
+
+h4 {
+  font-weight: bold;
+  font-size: 28px;
+  text-transform: uppercase;
+  line-height: 32px;
+  letter-spacing: 2px;
+}
+
+h5 {
+  font-weight: bold;
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 33px;
+  letter-spacing: 1.7px;
+}
+
+h6 {
+  font-weight: bold;
+  font-size: 18px;
+  text-transform: uppercase;
+  line-height: 24px;
+  letter-spacing: 1.3px;
+}
+
+.nx-overline {
+  font-size: 14px;
+  text-transform: uppercase;
+  line-height: 19px;
+  letter-spacing: 10px;
+}
+
+.subtitle {
+  font-weight: bold;
+  font-size: 13px;
+  text-transform: uppercase;
+  line-height: 25px;
+  letter-spacing: 1px;
+}
