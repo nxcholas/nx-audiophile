@@ -19,7 +19,7 @@ function ProductHero({
   ctaLink
 } : ProductHeroSchema) {
   return (
-    <div className='relative w-screen h-183 px-40  bg-nx-neutral-black flex text-white justify-between'>
+    <div className='relative w-full h-183 px-40 overflow-hidden bg-nx-neutral-black flex text-white justify-between'>
       <div className="content w-2/5 text-wrap pt-45 flex flex-col text-left gap-8">
         <p className="nx-overline text-nx-neutral-white/50">
           {eyebrow}

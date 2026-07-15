@@ -1,5 +1,7 @@
+import ZX9Speaker from "./components/CTA/ZX9Speaker";
 import Navbar from "./components/Navbar";
 import ProductHero from "./components/ProductHero";
+import ShopProducts from "./components/ShopProducts";
 import { getHomepage } from "./lib/sanity/queries"
 
 async function page() {
@@ -14,7 +16,7 @@ async function page() {
   const homepageContent = await getHomepage();
 
   return (
-    <div className="w-screen h-auto">
+    <div className="w-full h-auto">
       {/* <button
       className="border bg-white text-black p-2 rounded cursor-pointer hover:bg-white/80"
        onClick={handleClick}>
@@ -29,7 +31,8 @@ async function page() {
         ctaText={homepageContent.hero.ctaText}
         ctaLink={homepageContent.hero.ctaLink}
       />
-      
+      <ShopProducts />
+      <ZX9Speaker />
     </div>
   )
 }

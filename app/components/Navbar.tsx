@@ -35,7 +35,7 @@ export async function Navbar() {
           <Image src={logo.asset.url} width={143} height={25} alt={logo.alt ?? ""} />
         )}
       </div>
-      <ul className="flex gap-8">
+      <ul className="hidden md:flex gap-8">
         {links.map((link, idx) => (
           <li key={idx}>
           <Link href={link.href}>

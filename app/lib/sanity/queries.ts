@@ -36,3 +36,16 @@ export async function getLogo() {
     }
   `)
 }
+
+export async function getCTA () {
+  return client.fetch(`
+      *[_type == "CTA"][0]{
+      heading,
+      description,
+      product_image {
+      asset->{ url },
+      alt,
+    },
+  }
+`)
+}
