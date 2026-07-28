@@ -1,4 +1,8 @@
+import About from "./components/About";
+import YX1Earphones from "./components/CTA/YX1Earphones";
+import ZX7Speaker from "./components/CTA/ZX7Speaker";
 import ZX9Speaker from "./components/CTA/ZX9Speaker";
+import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import ProductHero from "./components/ProductHero";
 import ShopProducts from "./components/ShopProducts";
@@ -33,6 +37,10 @@ async function page() {
       />
       <ShopProducts />
       <ZX9Speaker />
+      <ZX7Speaker />
+      <YX1Earphones />
+      <About title="About" />
+      <Footer />
     </div>
   )
 }

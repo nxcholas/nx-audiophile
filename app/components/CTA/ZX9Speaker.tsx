@@ -1,4 +1,4 @@
-import { getCTA } from "@/app/lib/sanity/queries";
+import { getCTAZX9Speaker } from "@/app/lib/sanity/queries";
 import Image from "next/image";
 import Button from "../Button";
 
@@ -7,11 +7,11 @@ type CTASchema = {
 };
 
 async function ZX9Speaker() {
-  const data = await getCTA();
+  const data = await getCTAZX9Speaker();
   const { heading, description, product_image } = data;
 
   return (
-    <div className="w-full px-70 py-8 h-150 flex relative">
+    <div className="w-full px-70 py-8 mb-8 h-150 flex relative overflow-hidden">
       <div className="rings">
         <Image
           className="absolute left-35 z-1"
@@ -21,7 +21,7 @@ async function ZX9Speaker() {
           alt="Rings"
         />
       </div>
-      <div className="content bg-primary w-full relative flex flex-row-reverse overflow-hidden">
+      <div className="content bg-primary w-full relative flex flex-row-reverse overflow-hidden rounded-lg">
         <div className="speaker-photo z-2 absolute left-50 top-30">
           <Image
             src={product_image.asset.url}

@@ -22,7 +22,6 @@ export async function shopifyFetch({ query, variables }: ShopifyParams) {
     });
 
 
-    console.log(result);
     return {
       status: result.status,
       body: await result.json()
@@ -34,6 +33,43 @@ export async function shopifyFetch({ query, variables }: ShopifyParams) {
       error: 'Error receiving data'
     };
   }
+}
+
+export async function getProductByHandle(handle: string) {
+  return shopifyFetch({
+    query: `query ProductByHandle($handle: String!) {
+      product(handle: $handle) {
+    id
+    title
+    handle
+    featuredImage {
+      url
+      altText
+    }
+    variants(first: 25) {
+      edges {
+        node {
+          id
+          title
+          price {
+            amount
+            currencyCode
+          }
+          selectedOptions {
+            name
+            value
+          }
+          image {
+            url
+            altText
+          }
+        }
+      }
+    }
+  }
+    }`,
+    variables: { handle },
+  });
 }
 
 export async function getAllProducts() {
