@@ -1,31 +1,34 @@
 import { get_splitContent } from "../lib/sanity/queries";
 import Image from "next/image";
 
-async function About({ title }: { title: string }) {
+async function About({ title, className = "" }: { title: string; className?: string }) {
   const data = await get_splitContent(title);
+  if (!data) return null;
   const { heading, description, image, span } = data;
 
   const [firstHalf, secondHalf] = heading.split("AUDIO GEAR");
 
   return (
-    <div className="w-full px-70 py-20 h-170 mb-40 flex justify-between">
-      <div className="w-1/2 h-full text flex flex-col justify-center gap-12 ">
-        <h2 className="w-3/4">
-          {firstHalf}
-          <span className="text-primary">{span}</span> AUDIO GEAR{secondHalf}
-        </h2>
-        <p className="w-7/8">{description}</p>
-      </div>
-      <div className="image w-auto h-full">
+    <section
+      className={`nx-container flex flex-col items-center gap-10 text-center md:gap-16 lg:flex-row-reverse lg:justify-between lg:gap-8 lg:text-left ${className}`}
+    >
+      <div className="image relative h-75 w-full overflow-hidden rounded-lg lg:h-147 lg:w-135 lg:shrink-0">
         <Image
-          className="rounded-lg"
+          className="object-cover object-[50%_28%]"
           src={image.asset.url}
-          width={image.asset.metadata.dimensions.width}
-          height={image.asset.metadata.dimensions.height}
+          fill
+          sizes="(min-width: 1024px) 540px, 100vw"
           alt={image.alt}
         />
       </div>
-    </div>
+      <div className="text flex max-w-143 flex-col gap-8 lg:max-w-111">
+        <h2>
+          {firstHalf}
+          <span className="text-primary">{span}</span> AUDIO GEAR{secondHalf}
+        </h2>
+        <p className="text-nx-neutral-black/50">{description}</p>
+      </div>
+    </section>
   );
 }
 

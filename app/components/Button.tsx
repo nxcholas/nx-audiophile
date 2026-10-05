@@ -5,36 +5,46 @@ type ButtonTypes = {
   variant: "primary" | "secondary" | "secondary-dark" | "shop";
   href?: string;
   onClick?: () => void;
+  type?: "button" | "submit";
+  disabled?: boolean;
+  className?: string;
+  // Defaults to "SEE PRODUCT" ("SHOP" for the shop variant).
+  children?: React.ReactNode;
 };
 
-function Button({ variant, href, onClick }: ButtonTypes) {
-  const buttonEl = (
-    <button
-      onClick={onClick}
-      className={`subtitle max-w-40
-        ${variant === "primary" && "bg-primary text-nx-neutral-white hover:bg-primary-light px-6 py-3"}
-        ${variant === "secondary" && "bg-transparent border border-nx-neutral-black text-nx-neutral-black hover:bg-nx-neutral-black hover:text-nx-neutral-white hover:border-none cursor-pointer"}
-        ${variant === "secondary-dark" &&
-          "bg-nx-neutral-black text-nx-neutral-white hover:bg-nx-neutral-white hover:text-nx-neutral-black"
-        }
-        ${variant === "shop" && "bg-nx-neutral-white hover:text-primary"}
-        cursor-pointer flex justify-center items-center gap-2 px-4 py-3`}
-    >
-      {variant === "primary" && "SEE PRODUCT"}
-      {variant === "secondary" && "SEE PRODUCT"}
-      {variant === "secondary-dark" && "SEE PRODUCT"}
-      {variant === "shop" && "SHOP"}
+const variantClasses = {
+  primary: "h-12 min-w-40 px-6 bg-primary text-nx-neutral-white hover:bg-primary-light",
+  secondary:
+    "h-12 min-w-40 px-6 border border-nx-neutral-black text-nx-neutral-black hover:bg-nx-neutral-black hover:text-nx-neutral-white",
+  "secondary-dark": "h-12 min-w-40 px-6 bg-nx-neutral-black text-nx-neutral-white hover:bg-[#4C4C4C]",
+  shop: "gap-3 text-nx-neutral-black/50 hover:text-primary",
+};
+
+function Button({ variant, href, onClick, type = "button", disabled, className = "", children }: ButtonTypes) {
+  const classes = `subtitle inline-flex items-center justify-center cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${className}`;
+
+  const content = (
+    <>
+      {children ?? (variant === "shop" ? "SHOP" : "SEE PRODUCT")}
       {variant === "shop" && (
-        <Image src={"/icons/icon-arrow-right.svg"} width={7} height={10} alt="Arrow Right Icon" />
+        <Image src={"/icons/icon-arrow-right.svg"} width={8} height={12} alt="" />
       )}
-    </button>
+    </>
   );
 
   if (href) {
-    return <Link href={href}>{buttonEl}</Link>;
+    return (
+      <Link href={href} onClick={onClick} className={classes}>
+        {content}
+      </Link>
+    );
   }
 
-  return buttonEl;
+  return (
+    <button type={type} onClick={onClick} disabled={disabled} className={classes}>
+      {content}
+    </button>
+  );
 }
 
 export default Button;

@@ -5,8 +5,8 @@ type PageBannerProps = {
 
 function PageBanner({title}: PageBannerProps) {
   return (
-    <div className="w-full py-25 bg-nx-neutral-black text-center text-nx-neutral-white">
-      <h2>{title}</h2>
+    <div className="w-full py-8 md:py-25 bg-nx-neutral-black text-center text-nx-neutral-white">
+      <h1 className="nx-h2">{title}</h1>
     </div>
   )
 }

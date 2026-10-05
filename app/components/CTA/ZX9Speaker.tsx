@@ -1,43 +1,37 @@
-import { getCTAZX9Speaker } from "@/app/lib/sanity/queries";
+import { getCTA } from "@/app/lib/sanity/queries";
 import Image from "next/image";
 import Button from "../Button";
 
-type CTASchema = {
-  heading: string;
-};
-
 async function ZX9Speaker() {
-  const data = await getCTAZX9Speaker();
+  const data = await getCTA("CTA - ZX9 Speaker");
+  if (!data) return null;
   const { heading, description, product_image } = data;
 
   return (
-    <div className="w-full px-70 py-8 mb-8 h-150 flex relative overflow-hidden">
-      <div className="rings">
+    <section className="nx-container">
+      <div className="content relative flex flex-col items-center overflow-hidden rounded-lg bg-primary px-6 pt-14 pb-14 text-center text-nx-neutral-white md:pt-13 md:pb-16 lg:h-140 lg:items-end lg:px-24 lg:pt-33 lg:pb-0 lg:text-left">
         <Image
-          className="absolute left-35 z-1"
+          className="rings pointer-events-none absolute -top-30 left-1/2 w-139.5 max-w-none -translate-x-1/2 md:-top-72 md:w-236 lg:-top-9 lg:-left-37.5 lg:translate-x-0"
           src={"/pattern-circles.svg"}
-          width={1000}
-          height={500}
-          alt="Rings"
+          width={944}
+          height={944}
+          alt=""
         />
-      </div>
-      <div className="content bg-primary w-full relative flex flex-row-reverse overflow-hidden rounded-lg">
-        <div className="speaker-photo z-2 absolute left-50 top-30">
-          <Image
-            src={product_image.asset.url}
-            width={350}
-            height={500}
-            alt="ZX9 Speaker"
-            className=""
-          />
-        </div>
-        <div className="text-content pt-35 flex flex-col text-nx-neutral-white gap-8">
-          <h1 className="w-1/2 text-wrap">{heading}</h1>
-          <p className="w-1/2">{description}</p>
-          <Button variant="secondary-dark" />
+        <Image
+          src={product_image.asset.url}
+          width={410}
+          height={498}
+          sizes="(min-width: 1024px) 410px, 200px"
+          alt={product_image.alt}
+          className="speaker-photo relative h-auto w-43 md:w-49 lg:absolute lg:-bottom-4 lg:left-29 lg:w-102.5"
+        />
+        <div className="text-content relative mt-8 flex flex-col items-center gap-6 md:mt-16 lg:mt-0 lg:w-87.5 lg:items-start">
+          <h2 className="nx-h1 max-w-70">{heading}</h2>
+          {description && <p className="max-w-87.5 text-nx-neutral-white/75">{description}</p>}
+          <Button variant="secondary-dark" href="/speakers/zx9-speaker" className="mt-0 md:mt-4" />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

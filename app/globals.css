@@ -21,76 +21,131 @@
   --font-sans: var(--font-manrope);
 }
 
-html {
-  font-family: var(--font-sans);
+/* Type styles live in layers so Tailwind utilities can still override them.
+   The .nx-h* classes apply a heading style to any element. */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-weight: normal;
+    font-size: 15px;
+    line-height: 25px;
+    color: var(--color-nx-neutral-black);
+    background-color: var(--color-nx-neutral-white);
+  }
+
+  h1,
+  .nx-h1 {
+    font-weight: bold;
+    font-size: 36px;
+    text-transform: uppercase;
+    line-height: 40px;
+    letter-spacing: 1.3px;
+  }
+
+  h2,
+  .nx-h2 {
+    font-weight: bold;
+    font-size: 28px;
+    text-transform: uppercase;
+    line-height: 38px;
+    letter-spacing: 1px;
+  }
+
+  h3,
+  .nx-h3 {
+    font-weight: bold;
+    font-size: 24px;
+    text-transform: uppercase;
+    line-height: 36px;
+    letter-spacing: 0.85px;
+  }
+
+  h4,
+  .nx-h4 {
+    font-weight: bold;
+    font-size: 28px;
+    text-transform: uppercase;
+    line-height: 32px;
+    letter-spacing: 2px;
+  }
+
+  h5,
+  .nx-h5 {
+    font-weight: bold;
+    font-size: 24px;
+    text-transform: uppercase;
+    line-height: 33px;
+    letter-spacing: 1.7px;
+  }
+
+  h6,
+  .nx-h6 {
+    font-weight: bold;
+    font-size: 18px;
+    text-transform: uppercase;
+    line-height: 24px;
+    letter-spacing: 1.3px;
+  }
+
+  @media (min-width: 768px) {
+    h1,
+    .nx-h1 {
+      font-size: 56px;
+      line-height: 58px;
+      letter-spacing: 2px;
+    }
+
+    h2,
+    .nx-h2 {
+      font-size: 40px;
+      line-height: 44px;
+      letter-spacing: 1.5px;
+    }
+
+    h3,
+    .nx-h3 {
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: 1.15px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
-body {
-  font-weight: normal;
-  font-size: 15px;
-  line-height: 25px;
-  background-color: var(--color-nx-neutral-white);
-}
+@layer components {
+  .nx-overline {
+    font-size: 14px;
+    text-transform: uppercase;
+    line-height: 19px;
+    letter-spacing: 10px;
+  }
 
-h1 {
-  font-weight: bold;
-  font-size: 56px;
-  text-transform: uppercase;
-  line-height: 58px;
-  letter-spacing: 2px;
-}
+  .subtitle {
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    line-height: 25px;
+    letter-spacing: 1px;
+  }
 
-h2 {
-  font-weight: bold;
-  font-size: 40px;
-  text-transform: uppercase;
-  line-height: 44px;
-  letter-spacing: 1.5px;
-}
+  /* Page gutter: 24px on mobile, 40px from tablet up, 1110px of content at most. */
+  .nx-container {
+    width: 100%;
+    max-width: 1190px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
 
-h3 {
-  font-weight: bold;
-  font-size: 32px;
-  text-transform: uppercase;
-  line-height: 36px;
-  letter-spacing: 1.15px;
-}
-
-h4 {
-  font-weight: bold;
-  font-size: 28px;
-  text-transform: uppercase;
-  line-height: 32px;
-  letter-spacing: 2px;
-}
-
-h5 {
-  font-weight: bold;
-  font-size: 24px;
-  text-transform: uppercase;
-  line-height: 33px;
-  letter-spacing: 1.7px;
-}
-
-h6 {
-  font-weight: bold;
-  font-size: 18px;
-  text-transform: uppercase;
-  line-height: 24px;
-  letter-spacing: 1.3px;
-}
-
-.nx-overline {
-  font-size: 14px;
-  text-transform: uppercase;
-  line-height: 19px;
-  letter-spacing: 10px;
-}
-
-.subtitle {
-  font-weight: bold;
-  font-size: 13px;
-  text-transform: uppercase;
-  line-height: 25px;
-  letter-spacing: 1px;
+  @media (min-width: 768px) {
+    .nx-container {
+      padding-inline: 40px;
+    }
+  }
 }
